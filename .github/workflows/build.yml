@@ -174,12 +174,12 @@ jobs:
           name: kernel-windows-amd64
           path: dist
       - name: 解出 Windows 客户端内核
-        shell: bash
+        shell: pwsh
         run: |
-          set -eu
-          mkdir -p dist/win
-          unzip -q dist/sing-box-*.zip -d dist/win
+          New-Item -ItemType Directory -Force dist/win | Out-Null
+          Expand-Archive -Force -Path dist/sing-box-*.zip -DestinationPath dist/win
           ./dist/win/sing-box.exe version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: 客户端入站（socks/http/mixed/tun）必须通过
         shell: bash
         run: |
